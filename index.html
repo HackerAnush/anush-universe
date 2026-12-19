@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Anush Rohilla | Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            ANUSH<span>.</span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <a href="#about" class="nav-button">
+            Discover ↗
+        </a>
+
+    </header>
+
+
+    <main>
+
+        <!-- HOME -->
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <span class="status-dot"></span>
+                    PERSONAL PORTFOLIO · 2026
+                </div>
+
+                <h1>
+                    Hello, I'm <span>Anush.</span>
+                    <br>
+                    Welcome to my world.
+                </h1>
+
+                <p class="hero-description">
+                    A curious mind exploring technology, creativity
+                    and everything in between. This is a collection
+                    of things I'm learning, building and becoming.
+                </p>
+
+                <div class="hero-actions">
+
+                    <button type="button" id="enter-universe" class="primary-button">
+                        Explore my universe
+                        <span>↗</span>
+                    </button>
+
+                    <a href="#about" class="secondary-button">
+                        Get to know me
+                        <span>↓</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- YOUR PHOTO -->
+            <div class="hero-image">
+
+                <img
+                    src="./images/anush.jpg"
+                    alt="Anush Rohilla"
+                >
+
+            </div>
+
+
+            <div class="hero-bottom">
+                <span>BASED IN INDIA</span>
+                <span>DESIGNED & BUILT BY ANUSH</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
+            <div class="hero-decoration">
+                A.
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+
+            <div class="about-inner">
+
+                <p class="section-label">
+                    01 / A LITTLE ABOUT ME
+                </p>
+
+                <h2>
+                    I'm Anush.
+                    <br>
+                    <span>Curious by nature.</span>
+                    <br>
+                    Learning by building.
+                </h2>
+
+                <div class="about-bottom">
+
+                    <p class="about-description">
+                        I'm currently pursuing my B.Tech degree,
+                        exploring programming, technology and
+                        creative ideas.
+
+                        I enjoy understanding how things work
+                        and turning what I learn into something
+                        real.
+                    </p>
+
+                    <div class="about-signature">
+                        <span>ALWAYS EXPLORING</span>
+                        <span class="signature-mark">A.</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+
+    <div class="projects-inner">
+
+        <div class="projects-heading">
+            <p class="section-label">02 / SELECTED WORK</p>
+
+            <h2>
+                A few things<br>
+                <span>I've been exploring.</span>
+            </h2>
+
+            <p class="projects-description">
+                Ideas turned into experiments, and experiments
+                turned into something real.
+            </p>
+        </div>
+
+        <div class="project-list">
+
+            <a href="#home" class="project-item">
+                <span class="project-number">01</span>
+
+                <div class="project-info">
+                    <h3>Anush Universe</h3>
+                    <p>Creative development · Three.js · Personal portfolio</p>
+                </div>
+
+                <span class="project-arrow">↗</span>
+            </a>
+
+            <div class="project-item">
+                <span class="project-number">02</span>
+
+                <div class="project-info">
+                    <h3>More coming soon</h3>
+                    <p>Currently learning, experimenting and building.</p>
+                </div>
+
+                <span class="project-arrow">✳</span>
+            </div>
+
+        </div>
+
+        <div class="projects-footer">
+            <span>MORE IDEAS. MORE EXPERIMENTS.</span>
+            <span>ALWAYS IN PROGRESS — A.</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- CONTACT -->
+        <footer class="contact" id="contact">
+
+            <div class="contact-inner">
+
+                <p class="section-label">
+                    03 / GET IN TOUCH
+                </p>
+
+                <h2>
+                    Have an idea?
+                    <br>
+                    <span>Let's connect.</span>
+                </h2>
+
+                <p>
+                    Always open to learning, creating and exploring new ideas.
+                </p>
+
+                <a href="mailto:YOUR_EMAIL@example.com" class="primary-button">
+                    Say Hello ↗
+                </a>
+
+                <div class="footer-bottom">
+                    <span>© 2026 ANUSH ROHILLA</span>
+                    <span>MADE WITH CURIOSITY.</span>
+                </div>
+
+            </div>
+
+        </footer>
+
+    </main>
+
+
+    <!-- UNIVERSE SCREEN -->
+    <section id="universe-screen" aria-hidden="true">
+
+        <button type="button" id="exit-universe">
+            ← Back to my world
+        </button>
+
+        <div class="universe-heading">
+            <p>ANUSH'S DIGITAL UNIVERSE</p>
+            <h2>Explore the unknown.</h2>
+        </div>
+
+        <div id="universe-container"></div>
+
+    </section>
+
+
+    <!-- SCRIPTS -->
+    <script type="module" src="space.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
