@@ -368,7 +368,7 @@ button {
 ================================= */
 
 .about {
-    padding: 130px 10%;
+    padding: 130px 10% 205px;
     background: #eeece6;
 }
 
@@ -391,7 +391,7 @@ button {
     line-height: 1.2;
     letter-spacing: -2px;
 
-    margin-bottom: 25px;
+    margin-bottom: 12px;
     color: #25241f;
 }
 
@@ -407,7 +407,7 @@ button {
     align-items: flex-end;
 
     gap: 40px;
-    margin-top: 55px;
+    margin-top: 0;
 }
 
 .about-description {
@@ -428,13 +428,6 @@ button {
     letter-spacing: 3px;
 }
 
-.signature-mark {
-    font-family: Georgia, serif;
-    font-size: 65px;
-    font-style: italic;
-    color: #a17b55;
-}
-
 
 /* =================================
    8. SELECTED WORK
@@ -442,7 +435,7 @@ button {
 ================================= */
 
 .projects {
-    padding: 140px 10%;
+    padding: 36px 10% 140px;
     background: #f7f5f0;
     color: #25241f;
 }
@@ -453,11 +446,11 @@ button {
 }
 
 .projects-heading {
-    margin-bottom: 80px;
+    margin-bottom: 41px;
 }
 
 .projects .section-label {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
     color: #928675;
 }
 
@@ -468,7 +461,7 @@ button {
     line-height: 1.12;
     letter-spacing: -2px;
 
-    margin-bottom: 25px;
+    margin-bottom: 23px;
 }
 
 .projects h2 span {
