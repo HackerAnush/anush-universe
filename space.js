@@ -83,14 +83,15 @@ scene.add(softLight);
 
 // =====================================
 // 4. TEXTURE LOADER
+// All images are in the root directory.
 // =====================================
 
 const textureLoader = new THREE.TextureLoader();
 
-function loadTexture(path, onLoad) {
+function loadTexture(path) {
     const texture = textureLoader.load(
         path,
-        onLoad,
+        undefined,
         undefined,
         () => console.error("Texture failed to load:", path)
     );
@@ -100,26 +101,19 @@ function loadTexture(path, onLoad) {
 }
 
 const textures = {
-    earth: loadTexture("/textures/earth.jpg"),
-    mars: loadTexture("/textures/mars.jpg"),
-    jupiter: loadTexture("/textures/jupiter.jpg"),
-    saturn: loadTexture("/textures/saturn.jpg"),
-    neptune: loadTexture("/textures/neptune.jpg")
+    earth: loadTexture("/earth.png"),
+    mars: loadTexture("/mars.png"),
+    jupiter: loadTexture("/jupiter.png"),
+    saturn: loadTexture("/saturn.png"),
+    neptune: loadTexture("/neptune.png")
 };
 
 
 // =====================================
-// 5. MOON IMAGE AS A 3D BACKGROUND
+// 5. MOON BACKGROUND
 // =====================================
 
-const moonBackgroundTexture = textureLoader.load(
-    "/moon-landscape.png",
-    () => fitMoonBackground(),
-    undefined,
-    () => console.error("Moon background failed to load.")
-);
-
-moonBackgroundTexture.colorSpace = THREE.SRGBColorSpace;
+const moonBackgroundTexture = loadTexture("/moon-landscape.png");
 
 const moonBackground = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
@@ -159,17 +153,15 @@ function fitMoonBackground() {
     moonBackground.scale.set(width, height, 1);
 }
 
-fitMoonBackground();
+moonBackgroundTexture.onUpdate = fitMoonBackground;
+moonBackgroundTexture.needsUpdate = true;
 
 
 // =====================================
 // 6. PLANET INFORMATION
 // =====================================
 
-// Planets moved lower to create clear space for the heading.
-
 const planetData = [
-
     {
         name: "About Me",
         description: "A little about my journey and who I am.",
@@ -178,7 +170,6 @@ const planetData = [
         position: [-55, 40, -28],
         glow: "65,135,255"
     },
-
     {
         name: "Projects",
         description: "Things I have built and experimented with.",
@@ -187,7 +178,6 @@ const planetData = [
         position: [-29, 49, -32],
         glow: "255,115,75"
     },
-
     {
         name: "Skills",
         description: "The technologies and skills I am learning.",
@@ -196,7 +186,6 @@ const planetData = [
         position: [0, 54, -36],
         glow: "240,190,130"
     },
-
     {
         name: "Education",
         description: "My academic journey and learning.",
@@ -205,7 +194,6 @@ const planetData = [
         position: [30, 49, -32],
         glow: "220,185,130"
     },
-
     {
         name: "Contact",
         description: "Ways to get in touch with me.",
@@ -296,7 +284,7 @@ function createPlanetLabel(name) {
 
 const planets = [];
 
-planetData.forEach((data) => {
+planetData.forEach(data => {
     const planet = new THREE.Mesh(
         new THREE.SphereGeometry(data.size, 96, 96),
         new THREE.MeshStandardMaterial({
@@ -306,12 +294,7 @@ planetData.forEach((data) => {
         })
     );
 
-    planet.position.set(
-        data.position[0],
-        data.position[1],
-        data.position[2]
-    );
-
+    planet.position.set(...data.position);
     planet.userData = data;
 
     scene.add(planet);
@@ -320,7 +303,6 @@ planetData.forEach((data) => {
     planet.add(createGlow(data.glow, data.size * 4.5));
 
     const label = createPlanetLabel(data.name);
-
     label.position.set(0, data.size + 2.2, 0);
     planet.add(label);
 
@@ -342,7 +324,6 @@ planetData.forEach((data) => {
 
         ring.rotation.x = -1.15;
         ring.rotation.y = 0.15;
-
         planet.add(ring);
     }
 });
@@ -386,7 +367,6 @@ scene.add(stars);
 // =====================================
 
 const oldPanel = document.getElementById("planet-info-panel");
-
 if (oldPanel) oldPanel.remove();
 
 const panel = document.createElement("div");
@@ -474,11 +454,8 @@ const mouse = new THREE.Vector2();
 function updateMouse(event) {
     const rect = renderer.domElement.getBoundingClientRect();
 
-    mouse.x =
-        ((event.clientX - rect.left) / rect.width) * 2 - 1;
-
-    mouse.y =
-        -((event.clientY - rect.top) / rect.height) * 2 + 1;
+    mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 }
 
 
@@ -486,7 +463,7 @@ function updateMouse(event) {
 // 14. HOVER INTERACTION
 // =====================================
 
-renderer.domElement.addEventListener("pointermove", (event) => {
+renderer.domElement.addEventListener("pointermove", event => {
     updateMouse(event);
     raycaster.setFromCamera(mouse, camera);
 
@@ -501,7 +478,7 @@ renderer.domElement.addEventListener("pointermove", (event) => {
 // 15. CLICK INTERACTION
 // =====================================
 
-renderer.domElement.addEventListener("click", (event) => {
+renderer.domElement.addEventListener("click", event => {
     updateMouse(event);
     raycaster.setFromCamera(mouse, camera);
 
@@ -550,12 +527,18 @@ const clock = new THREE.Clock();
 function animate() {
     requestAnimationFrame(animate);
 
-    planets.forEach((planet) => {
-        planet.rotation.y += 0.001;
+    const elapsed = clock.getElapsedTime();
+
+    // Planet rotation
+    planets.forEach((planet, index) => {
+        planet.rotation.y += 0.001 + index * 0.0001;
     });
 
+    // Subtle movement in the starfield
     stars.rotation.y += 0.000015;
+    stars.rotation.x = Math.sin(elapsed * 0.05) * 0.002;
 
+    // Smooth camera movement
     camera.position.lerp(targetPosition, 0.035);
     currentLookAt.lerp(targetLookAt, 0.04);
 
@@ -581,10 +564,7 @@ window.addEventListener("resize", () => {
     camera.updateProjectionMatrix();
 
     renderer.setSize(width, height);
-
-    renderer.setPixelRatio(
-        Math.min(window.devicePixelRatio, 1.5)
-    );
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 
     fitMoonBackground();
 });
