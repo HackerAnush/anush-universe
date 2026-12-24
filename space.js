@@ -83,29 +83,29 @@ scene.add(softLight);
 
 // =====================================
 // 4. TEXTURE LOADER
-// All images are in the root directory.
 // =====================================
 
 const textureLoader = new THREE.TextureLoader();
 
-function loadTexture(path) {
-    const texture = textureLoader.load(
+function loadTexture(path, onLoad) {
+    return textureLoader.load(
         path,
-        undefined,
+        texture => {
+            texture.colorSpace = THREE.SRGBColorSpace;
+
+            if (onLoad) onLoad(texture);
+        },
         undefined,
         () => console.error("Texture failed to load:", path)
     );
-
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return texture;
 }
 
 const textures = {
-    earth: loadTexture("/earth.png"),
-    mars: loadTexture("/mars.png"),
-    jupiter: loadTexture("/jupiter.png"),
-    saturn: loadTexture("/saturn.png"),
-    neptune: loadTexture("/neptune.png")
+    earth: loadTexture("/textures/earth.jpg"),
+    mars: loadTexture("/textures/mars.jpg"),
+    jupiter: loadTexture("/textures/jupiter.jpg"),
+    saturn: loadTexture("/textures/saturn.jpg"),
+    neptune: loadTexture("/textures/neptune.jpg")
 };
 
 
@@ -113,15 +113,14 @@ const textures = {
 // 5. MOON BACKGROUND
 // =====================================
 
-const moonBackgroundTexture = loadTexture("/moon-landscape.png");
+const moonBackgroundMaterial = new THREE.MeshBasicMaterial({
+    depthWrite: false,
+    toneMapped: false
+});
 
 const moonBackground = new THREE.Mesh(
     new THREE.PlaneGeometry(1, 1),
-    new THREE.MeshBasicMaterial({
-        map: moonBackgroundTexture,
-        depthWrite: false,
-        toneMapped: false
-    })
+    moonBackgroundMaterial
 );
 
 moonBackground.position.set(0, 28, -180);
@@ -129,7 +128,7 @@ moonBackground.renderOrder = -100;
 scene.add(moonBackground);
 
 function fitMoonBackground() {
-    const image = moonBackgroundTexture.image;
+    const image = moonBackgroundMaterial.map?.image;
 
     if (!image || !image.width || !image.height) return;
 
@@ -153,8 +152,11 @@ function fitMoonBackground() {
     moonBackground.scale.set(width, height, 1);
 }
 
-moonBackgroundTexture.onUpdate = fitMoonBackground;
-moonBackgroundTexture.needsUpdate = true;
+loadTexture("/moon-landscape.png", texture => {
+    moonBackgroundMaterial.map = texture;
+    moonBackgroundMaterial.needsUpdate = true;
+    fitMoonBackground();
+});
 
 
 // =====================================
@@ -529,16 +531,13 @@ function animate() {
 
     const elapsed = clock.getElapsedTime();
 
-    // Planet rotation
     planets.forEach((planet, index) => {
         planet.rotation.y += 0.001 + index * 0.0001;
     });
 
-    // Subtle movement in the starfield
     stars.rotation.y += 0.000015;
     stars.rotation.x = Math.sin(elapsed * 0.05) * 0.002;
 
-    // Smooth camera movement
     camera.position.lerp(targetPosition, 0.035);
     currentLookAt.lerp(targetLookAt, 0.04);
 
